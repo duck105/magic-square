@@ -1,0 +1,29 @@
+{
+  "name": "magic-square-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "App.jsx",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build --base=./",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test game.test.mjs",
+    "format": "prettier --write App.jsx game.js game.mjs game.test.mjs main.jsx package.json index.html README.md",
+    "format:check": "prettier --check App.jsx game.js game.mjs game.test.mjs main.jsx package.json index.html README.md",
+    "sync:game": "node --input-type=module -e \"import { copyFileSync } from 'node:fs'; copyFileSync('game.mjs', 'game.js');\"",
+    "predev": "npm run sync:game",
+    "prebuild": "npm run sync:game"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "vite": "^7.2.4"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
